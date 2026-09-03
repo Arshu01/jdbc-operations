@@ -40,21 +40,21 @@ public class UserDaoImp implements UserDao{
 	}
 
 	@Override
-	public User getUser(int id) {
+	public User getUser(int userId) {
 		Connection connection = DbConnection.getConnection();
 		User u=null;
 		try {
 			PreparedStatement prepareStatement=connection.prepareStatement(GET_USER);
-			prepareStatement.setInt(1, id);
+			prepareStatement.setInt(1, userId);
 			ResultSet result =prepareStatement.executeQuery();
 			while(result.next()) {
-				int userId=result.getInt(id);
+				int userid=result.getInt("userId");
 				String username=result.getString("username");
 				String password=result.getString("password");
 				String email=result.getString("email");
 				String address=result.getString("address");
 				String role=result.getString("role");
-				u = new User(userId,username,password,email,address,role);
+				u = new User(userid,username,password,email,address,role);
 			}
 		} catch (SQLException e) {	
 			e.printStackTrace();
