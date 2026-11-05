@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Using with cargoplane 1)
+    <bean class="com.tap.CargoPlane">
+    </bean>
+    -->
+    
+    
+    <!-- Using with cargoplane 2 
+    <bean class="com.tap.CargoPlane" id="cp" scope="singleton">
+    <property name="name" value="C-130"></property>
+    <property name="range" value="10000"></property>
+    </bean>
+    -->
+    
+    <!-- Using with cargoplane 3 
+    <bean class="com.tap.CargoPlane" id="cp" scope="singleton">
+    <constructor-arg name="name" value="C-130" ></constructor-arg>
+    <constructor-arg name="range" value="10000" ></constructor-arg>
+    </bean>
+    -->
+    
+   <!-- Here we are taking the engine using setname --> 
+    <bean class="com.tap.TurbopropEngine" id="tpe"></bean>
+    
+    <bean class="com.tap.CargoPlane" id="cp" scope="singleton">
+    <property name="name" value="C-130"></property>
+    <property name="range" value="10000"></property>
+    <property name="engine" ref="tpe"></property>
+    </bean>
+    
+    <bean class="com.tap.TurbojetEngine" id="tjp" ></bean>
+   <bean class="com.tap.PassengerPlane" id="pp">
+   <constructor-arg name="name" value="P-149"></constructor-arg>
+   <constructor-arg name="range" value="7000"></constructor-arg>
+   <constructor-arg name="engine" ref="tjp"></constructor-arg>
+   </bean> 
+</beans>
